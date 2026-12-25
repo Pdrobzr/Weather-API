@@ -2,6 +2,147 @@
 @tailwind components;
 @tailwind utilities;
 
-* {
-  font-family: monospace;
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont,
+      'Segoe UI', Roboto, sans-serif;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom subtle scrollbars for horizontal hourly forecast */
+.custom-scrollbar::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 9999px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 9999px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.36);
+}
+
+/* Ambient atmospheric background animations */
+@keyframes floatOrbSlow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(26px, 18px, 0) scale(1.07);
+  }
+}
+
+@keyframes floatOrbReverse {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-24px, -20px, 0) scale(1.08);
+  }
+}
+
+@keyframes cloudDrift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(38px, 0, 0);
+  }
+}
+
+@keyframes starTwinkle {
+  0%,
+  100% {
+    opacity: 0.22;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.25);
+  }
+}
+
+@keyframes rainFall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(12deg);
+  }
+  100% {
+    transform: translate3d(-12vh, 115vh, 0) rotate(12deg);
+  }
+}
+
+@keyframes snowFall {
+  0% {
+    transform: translate3d(0, -5vh, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.7;
+  }
+  85% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(28px, 108vh, 0);
+    opacity: 0;
+  }
+}
+
+.weather-orb-1 {
+  animation: floatOrbSlow 16s ease-in-out infinite;
+}
+
+.weather-orb-2 {
+  animation: floatOrbReverse 20s ease-in-out infinite;
+}
+
+.weather-orb-3 {
+  animation: floatOrbSlow 24s ease-in-out infinite;
+}
+
+.weather-cloud-1 {
+  animation: cloudDrift 22s ease-in-out infinite;
+}
+
+.weather-cloud-2 {
+  animation: cloudDrift 28s ease-in-out infinite reverse;
+}
+
+.weather-star {
+  animation: starTwinkle 4.5s ease-in-out infinite;
+}
+
+.weather-rain-drop {
+  animation: rainFall 1.4s linear infinite;
+}
+
+.weather-snow-flake {
+  animation: snowFall 8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .weather-orb-1,
+  .weather-orb-2,
+  .weather-orb-3,
+  .weather-cloud-1,
+  .weather-cloud-2,
+  .weather-star,
+  .weather-rain-drop,
+  .weather-snow-flake {
+    animation: none;
+  }
 }

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="55%" stop-color="#2563eb" />
+      <stop offset="100%" stop-color="#312e81" />
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fef08a" stop-opacity="0.95" />
+      <stop offset="60%" stop-color="#f59e0b" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="sunGrad" x1="34" y1="12" x2="50" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fef08a" />
+      <stop offset="55%" stop-color="#fbbf24" />
+      <stop offset="100%" stop-color="#f97316" />
+    </linearGradient>
+    <linearGradient id="cloudGrad" x1="16" y1="26" x2="46" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#dbeafe" />
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded tile background -->
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#bgGrad)" />
+  <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="15.25" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.5" />
+
+  <!-- Soft sun halo -->
+  <circle cx="41" cy="23" r="17" fill="url(#sunGlow)" />
+
+  <!-- Sun body -->
+  <circle cx="41" cy="23" r="10" fill="url(#sunGrad)" />
+
+  <!-- Cloud body -->
+  <path
+    d="M21 48H43C48.5228 48 53 43.7467 53 38.5C53 33.6334 49.1462 29.6226 44.1725 29.0641C42.6338 23.829 37.6742 20 31.8 20C24.7308 20 19 25.5245 19 32.3396C19 32.6203 19.01 32.8986 19.0295 33.1742C14.996 34.0604 12 37.5471 12 41.7C12 45.1794 14.9101 48 18.5 48H21Z"
+    fill="url(#cloudGrad)"
+  />
+</svg>
